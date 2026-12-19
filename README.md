@@ -14,20 +14,20 @@
 ## 📺 PHASE 1–3: CHERNO EPISODES 1–110 (Weeks 1–14)
 
 | Phase | Episodes | Folder | Topics | Practice Target |
-|-------|----------|--------|--------|-----------------|
-| **1: Fundamentals & OOP** | **1–45** | `01_Fundamentals/` + `02_OOP_RAII/` | Variables → Pointers → Classes → Smart Pointers → Inheritance → Move Semantics | `Portfolio` class: RAII, `unique_ptr<Position>`, move-only, Valgrind clean |
-| **2: Modern C++ & STL** | **46–80** | `03_Modern_Cpp_STL/` | Templates → Lambdas → `optional`/`variant` → Containers → Algorithms → `chrono` | `OrderBook` with `map<Price, vector<Order>, Comp>`, `lower_bound`, no raw loops |
-| **3: Systems & Performance** | **81–110** | `04_Concurrency_Lockfree/` + `05_Performance_SIMD/` | `thread`/`mutex`/`atomic` → Memory Model → Lock-Free MPSC → Cache Optimization → Custom Allocators → SIMD Intro | **MPSC Ring Buffer < 50ns** (TSan clean) + **Arena Allocator 2× faster** + **AVX2 Dot Product** |
+|-------|:--------:|--------|--------|-----------------|
+| **1: Fundamentals & OOP** | **1–45** | `01_Fundamentals/` + `02_OOP_RAII/` | Variables → Pointers → Classes → Smart Pointers → Inheritance → Move Semantics | `Portfolio` class: RAII, `unique_ptr`, move-only, Valgrind clean |
+| **2: Modern C++ & STL** | **46–80** | `03_Modern_Cpp_STL/` | Templates → Lambdas → `optional`/`variant` → Containers → Algorithms → `chrono` | `OrderBook` with `map`, `lower_bound`, no raw loops |
+| **3: Systems & Performance** | **81–110** | `04_Concurrency_Lockfree/` + `05_Performance_SIMD/` | `thread`/`mutex`/`atomic` → Memory Model → Lock-Free MPSC → Cache → Allocators → SIMD | **MPSC Queue < 50ns** (TSan clean) + **Arena Allocator 2×** + **AVX2 Dot Product** |
 
 ---
 
 ## 📅 WEEKLY SCHEDULE
 
 | Day | Activity | Time |
-|-----|----------|------|
-| Mon/Wed/Fri | Watch 2 Cherno episodes + code along | 2 hrs |
-| Tue/Thu/Sat | Practice exercises / re-implement from memory | 1.5 hrs |
-| Sun | Sanitizer runs, benchmarks, Anki review, plan next week | 2 hrs |
+|:---|:---|---:|
+| Mon / Wed / Fri | Watch 2 Cherno episodes + code along | 2 hrs |
+| Tue / Thu / Sat | Practice exercises / re-implement from memory | 1.5 hrs |
+| Sun | Sanitizer runs, benchmarks, Anki review, plan week | 2 hrs |
 
 **Episode Pace:** ~8 episodes/week → **Phases 1–3 done in 14 weeks**
 
@@ -55,22 +55,22 @@ Learn_Cpp/
 **After Episode 110: STOP WATCHING VIDEOS. READ DOCS. PRACTICE.**
 
 | Topic | Official Docs / Specs | Practice Focus |
-|-------|----------------------|----------------|
-| **Eigen (Linear Algebra)** | https://eigen.tuxfamily.org/dox/group__Tutorial.html | Cholesky, QR, SVD, custom kernels, MC path generation |
-| **nanobind (Python Bindings)** | https://nanobind.readthedocs.io/en/latest/ | Zero-copy `np.ndarray` bindings, opaque types, GIL management |
-| **ITCH 5.0 / SBE (Market Data)** | https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification.pdf | ITCH parser → Orderbook replay |
-| **Adept (Automatic Differentiation)** | https://github.com/autodiff/adept | AAD Greeks — 100× faster than bump/reval |
-| **Modern CMake** | https://cliutils.gitlab.io/modern-cmake/ | `FetchContent`, sanitizers, CI matrix, packaging |
-| **Profiling (perf/eBPF/VTune)** | https://www.brendangregg.com/perf.html | Flame graphs, p50/p99 latency, cache misses |
-| **liburing (io_uring)** | https://github.com/axboe/liburing | Async I/O for market data ingestion |
-| **C++ Reference (Advanced)** | https://en.cppreference.com/w/ | `concepts`, `mdspan`, `expected`, `memory_order`, `atomic` |
+|:---|:---|:---|
+| **Eigen (Linear Algebra)** | [eigen.tuxfamily.org](https://eigen.tuxfamily.org/dox/group__Tutorial.html) | Cholesky, QR, SVD, custom kernels, MC paths |
+| **nanobind (Python Bindings)** | [nanobind.readthedocs.io](https://nanobind.readthedocs.io/en/latest/) | Zero-copy `np.ndarray`, opaque types, GIL |
+| **ITCH 5.0 / SBE (Market Data)** | [Nasdaq ITCH Spec](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification.pdf) | ITCH parser → Orderbook replay |
+| **Adept (Auto Diff)** | [github.com/autodiff/adept](https://github.com/autodiff/adept) | AAD Greeks — 100× faster than bump/reval |
+| **Modern CMake** | [cliutils.gitlab.io/modern-cmake](https://cliutils.gitlab.io/modern-cmake/) | `FetchContent`, sanitizers, CI, packaging |
+| **Profiling (perf/eBPF/VTune)** | [brendangregg.com/perf.html](https://www.brendangregg.com/perf.html) | Flame graphs, p50/p99 latency, cache misses |
+| **liburing (io_uring)** | [github.com/axboe/liburing](https://github.com/axboe/liburing) | Async I/O for market data |
+| **C++ Reference (Advanced)** | [en.cppreference.com](https://en.cppreference.com/w/) | `concepts`, `mdspan`, `expected`, `memory_order`, `atomic` |
 
 ---
 
 ## 📋 CHERNO EPISODE MAP (Your Syllabus)
 
 | Episodes | Topic | Practice Exercise |
-|----------|-------|-------------------|
+|:--------:|:---|:---|
 | **1–10** | Hello World, Variables, Types, Operators, Control Flow, Functions, Pointers, References, Arrays, Strings | Compile & run basics |
 | **11–15** | Pointers deep dive, References, Memory Layout, Stack vs Heap | Explain pointer arithmetic |
 | **16–25** | Classes, Constructors, Destructors, Member Init Lists, `this`, Access Specifiers, `const`, `static` | `Portfolio` class |
@@ -127,7 +127,7 @@ cmake --build build -- -j$(nproc)
 ## 📚 REQUIRED BOOKS (Reference, Not Cover-to-Cover)
 
 | Book | Chapters | Why |
-|------|----------|-----|
+|:---|:---|:---|
 | **C++ Primer 5e** (Lippman) | 1–7, 12–16, 19 | Language reference |
 | **Effective Modern C++** (Meyers) | Items 1–42 | Best practices |
 | **C++ Concurrency in Action 2e** (Williams) | 1–7, Appendix A | Lock-free, memory model |
@@ -139,7 +139,7 @@ cmake --build build -- -j$(nproc)
 ## 🚫 WHAT TO SKIP IN CHERNO
 
 | Episodes | Reason |
-|----------|--------|
+|:--------:|:---|
 | **111+** | Game Engine (ECS, Rendering, OpenGL, ImGui) — not quant |
 | Any "Game" specific | Not relevant |
 
@@ -178,7 +178,7 @@ git add . && git commit -m "Ep 1-2: Hello world, production flags"
 ## 📌 FOLDER PURPOSE
 
 | Folder | Purpose |
-|--------|---------|
+|:---|:---|
 | `01_Fundamentals/` | Ep 1–15 practice: variables, pointers, functions, control flow |
 | `02_OOP_RAII/` | Ep 16–45 practice: classes, smart pointers, inheritance, move |
 | `03_Modern_Cpp_STL/` | Ep 46–80 practice: templates, lambdas, STL, algorithms |
