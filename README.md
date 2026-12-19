@@ -1,20 +1,20 @@
 # C++ Learning Journey — Quant Developer Track
 
-> **Goal:** Implement production-grade quant C++ systems (lock-free orderbook, Heston MC with AVX2, nanobind bindings, custom allocators) using only reference docs after Episode 110.
+> **Goal:** Master C++ from basics through advanced systems programming for quant development — lock-free systems, SIMD kernels, zero-copy Python bindings, custom allocators — using Cherno (Ep 1–110) then official docs only.
 
 ---
 
 ## 🎯 Target: Jane Street / Citadel / HRT Quant Developer
 
 **Current Level:** Basic STL (`vector`, `map`, `string`), no C++ OOP, no RAII  
-**Target Level:** Write lock-free systems, SIMD kernels, zero-copy Python bindings, custom allocators — **reading only cppreference/official docs**
+**Target Level:** Write lock-free systems, SIMD kernels, zero-copy Python bindings, custom allocators — **reading only cppreference/official docs after Ep 110**
 
 ---
 
 ## 📺 PHASE 1–3: CHERNO EPISODES 1–110 (Weeks 1–14)
 
-| Phase | Episodes | Folder | Topics | Deliverable |
-|-------|----------|--------|--------|-------------|
+| Phase | Episodes | Folder | Topics | Practice Target |
+|-------|----------|--------|--------|-----------------|
 | **1: Fundamentals & OOP** | **1–45** | `01_Fundamentals/` + `02_OOP_RAII/` | Variables → Pointers → Classes → Smart Pointers → Inheritance → Move Semantics | `Portfolio` class: RAII, `unique_ptr<Position>`, move-only, Valgrind clean |
 | **2: Modern C++ & STL** | **46–80** | `03_Modern_Cpp_STL/` | Templates → Lambdas → `optional`/`variant` → Containers → Algorithms → `chrono` | `OrderBook` with `map<Price, vector<Order>, Comp>`, `lower_bound`, no raw loops |
 | **3: Systems & Performance** | **81–110** | `04_Concurrency_Lockfree/` + `05_Performance_SIMD/` | `thread`/`mutex`/`atomic` → Memory Model → Lock-Free MPSC → Cache Optimization → Custom Allocators → SIMD Intro | **MPSC Ring Buffer < 50ns** (TSan clean) + **Arena Allocator 2× faster** + **AVX2 Dot Product** |
@@ -33,30 +33,28 @@
 
 ---
 
-## 📂 FOLDER STRUCTURE
+## 📂 FOLDER STRUCTURE (Pure Learning/Practice)
 
 ```
 Learn_Cpp/
-├── 01_Fundamentals/       # Ep 1–15: Variables, pointers, functions, control flow
-├── 02_OOP_RAII/           # Ep 16–45: Classes, smart pointers, inheritance, move semantics
-├── 03_Modern_Cpp_STL/     # Ep 46–80: Templates, lambdas, STL, algorithms, optional/variant
+├── 01_Fundamentals/        # Ep 1–15: Variables, pointers, functions, control flow
+├── 02_OOP_RAII/            # Ep 16–45: Classes, smart pointers, inheritance, move semantics
+├── 03_Modern_Cpp_STL/      # Ep 46–80: Templates, lambdas, STL, algorithms, optional/variant
 ├── 04_Concurrency_Lockfree/ # Ep 81–98: thread, mutex, atomic, memory_order, MPSC queue
-├── 05_Performance_SIMD/   # Ep 99–110: Cache, allocators, AVX2 intro, perf basics
-├── 06_Quant_Stack_Docs/   # POST-EP-110: Eigen, nanobind, ITCH, Adept, CMake, perf (DOCS ONLY)
-├── 07_Projects/           # Capstone projects integrating everything
-│   ├── orderbook/         # Lock-free orderbook + ITCH parser
-│   ├── heston_pricer/     # AVX2 Heston MC + nanobind bindings
-│   └── quantlens_bindings/ # C++ engine → Python zero-copy
+├── 05_Performance_SIMD/    # Ep 99–110: Cache, allocators, AVX2 intro, perf basics
+├── 06_Quant_Stack_Docs/    # POST-EP-110: Eigen, nanobind, ITCH, Adept, CMake, perf (DOCS ONLY)
 └── README.md
 ```
+
+**Each folder = practice code for that episode range. No capstone projects. Pure learning exercises.**
 
 ---
 
 ## 🔗 PHASE 4: POST-EP-110 — QUANT STACK (DOCS ONLY)
 
-**After Episode 110: STOP WATCHING VIDEOS. READ DOCS. BUILD.**
+**After Episode 110: STOP WATCHING VIDEOS. READ DOCS. PRACTICE.**
 
-| Topic | Official Docs / Specs | What You Build |
+| Topic | Official Docs / Specs | Practice Focus |
 |-------|----------------------|----------------|
 | **Eigen (Linear Algebra)** | https://eigen.tuxfamily.org/dox/group__Tutorial.html | Cholesky, QR, SVD, custom kernels, MC path generation |
 | **nanobind (Python Bindings)** | https://nanobind.readthedocs.io/en/latest/ | Zero-copy `np.ndarray` bindings, opaque types, GIL management |
@@ -71,8 +69,8 @@ Learn_Cpp/
 
 ## 📋 CHERNO EPISODE MAP (Your Syllabus)
 
-| Episodes | Topic | Key Deliverable |
-|----------|-------|-----------------|
+| Episodes | Topic | Practice Exercise |
+|----------|-------|-------------------|
 | **1–10** | Hello World, Variables, Types, Operators, Control Flow, Functions, Pointers, References, Arrays, Strings | Compile & run basics |
 | **11–15** | Pointers deep dive, References, Memory Layout, Stack vs Heap | Explain pointer arithmetic |
 | **16–25** | Classes, Constructors, Destructors, Member Init Lists, `this`, Access Specifiers, `const`, `static` | `Portfolio` class |
@@ -109,7 +107,7 @@ PHASE 4 DONE: [ ] Eigen Cholesky + nanobind bindings + ITCH parser + AAD Greeks 
 ## 🛠️ BUILD CONFIG (Use Everywhere)
 
 ```bash
-# Compile flags (every file, every project)
+# Compile flags (every file, every practice)
 g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic \
     -fsanitize=address,undefined -fno-omit-frame-pointer -g
 
@@ -162,7 +160,7 @@ g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic \
     -o 01_Fundamentals/hello 01_Fundamentals/hello.cpp
 # 4. Run: ./01_Fundamentals/hello
 # 5. Git commit:
-git init && git add . && git commit -m "Day 1: Cherno Ep 1–2, hello world with production flags"
+git add . && git commit -m "Ep 1-2: Hello world, production flags"
 ```
 
 ---
@@ -173,7 +171,22 @@ git init && git add . && git commit -m "Day 1: Cherno Ep 1–2, hello world with
 2. **Re-implement from memory next day** — no copy-paste
 3. **Every file compiles with `-Wall -Wextra -pedantic -fsanitize=address,undefined`**
 4. **Git commit after every episode block** — clean history
-5. **After Ep 110: NO MORE VIDEOS. Only docs. Build quant stack.**
+5. **After Ep 110: NO MORE VIDEOS. Only docs. Practice advanced topics.**
+
+---
+
+## 📌 FOLDER PURPOSE
+
+| Folder | Purpose |
+|--------|---------|
+| `01_Fundamentals/` | Ep 1–15 practice: variables, pointers, functions, control flow |
+| `02_OOP_RAII/` | Ep 16–45 practice: classes, smart pointers, inheritance, move |
+| `03_Modern_Cpp_STL/` | Ep 46–80 practice: templates, lambdas, STL, algorithms |
+| `04_Concurrency_Lockfree/` | Ep 81–98 practice: thread, mutex, atomic, MPSC queue |
+| `05_Performance_SIMD/` | Ep 99–110 practice: cache, allocators, AVX2, perf |
+| `06_Quant_Stack_Docs/` | **Post-Ep-110**: Read docs, write practice code for Eigen, nanobind, ITCH, Adept, CMake, perf |
+
+**This is a learning repository. Every file is a practice exercise. No products.**
 
 ---
 
